@@ -55,6 +55,7 @@
 10. Начало/конец импорта/экспорта из/в yt или s3 ([schemeshard](https://github.com/ydb-platform/ydb/blob/25.1.3.3.rc/ydb/core/tx/schemeshard/schemeshard_audit_log.cpp#L247))
 11. Дублирование полей из Cloud Events формата в общий аудитный поток в YMQ ([ymq](https://github.com/ydb-platform/ydb/blob/main/ydb/core/ymq/actor/cloud_events/cloud_events.cpp#L140))
 12. Аудитное логирование операций в YMQ ([ymq](https://github.com/ydb-platform/ydb/blob/5698f4ecbdd33a34ccf7c12c0bc2b18340b0eb69/ydb/core/ymq/actor/action.h#L390C13-L390C23))
+13. DML-операции ([grpc-proxy](https://github.com/ydb-platform/ydb/blob/b3ac3c18f1c872d1a22da4adc0ff1d0ee71957ca/ydb/core/grpc_services/audit_log.cpp#L38))
 
 ### Настройка общего аудитного потока
 
