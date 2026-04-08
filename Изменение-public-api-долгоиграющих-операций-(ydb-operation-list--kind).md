@@ -57,7 +57,23 @@ ydb operation list alters buildindex            # Отличие в том, чт
 ydb operation list alters setcolumnconstraint
 ```
 
-Вариант 2 (с ломанием обратной совместимости):
+Вариант 2 (без ломания обратной совместимости):
+
+```bash
+ydb operation list addcolumn
+ydb operation list addindex            # Отличие в том, что эта команда будет выводить только операции построения индекса, но не колонки
+ydb operation list setcolumnconstraint
+```
+
+Вариант 3 (без ломания обратной совместимости):
+
+```bash
+ydb operation list buildcolumn
+ydb operation list buildindexonly            # Отличие в том, что эта команда будет выводить только операции построения индекса, но не колонки
+ydb operation list setcolumnconstraint
+```
+
+Вариант 4 (с ломанием обратной совместимости):
 
 ```bash
 ydb operation list buildcolumn
@@ -69,11 +85,23 @@ ydb operation list setcolumnconstraint
 
 Вариант 1 (без ломания обратной совместимости):
 
-1. Добавляется новый класс `TAlterTableBuildColumnOperation`.
-2. Добавляется новый класс `TAlterTableSetColumnConstraintOperation`.
-3. Добавляется новый класс `TAlterTableBuildIndexOperation`.
+1. Добавляется новый класс `TAlterBuildColumnOperation`.
+2. Добавляется новый класс `TAlterSetColumnConstraintOperation`.
+3. Добавляется новый класс `TAlterBuildIndexOperation`.
 
-Вариант 2 (с ломанием обратной совместимости):
+Вариант 2 (без ломания обратной совместимости):
+
+1. Добавляется новый класс `TAddColumnOperation`.
+2. Добавляется новый класс `TSetColumnConstraintOperation`.
+3. Добавляется новый класс `TAddIndexOperation`.
+
+Вариант 3 (без ломания обратной совместимости):
+
+1. Добавляется новый класс `TBuildColumnOperation`.
+2. Добавляется новый класс `TSetColumnConstraintOperation`.
+3. Добавляется новый класс `TBuildIndexOnlyOperation`.
+
+Вариант 4 (с ломанием обратной совместимости):
 
 1. Добавляется новый класс `TBuildColumnOperation`.
 2. Добавляется новый класс `TSetColumnConstraintOperation`.
