@@ -65,4 +65,16 @@ ydb operation list buildindex            # Отличие в том, что эт
 ydb operation list setcolumnconstraint
 ```
 
-В sdk предлагается сделать аналогичные изменения.
+Об изменениях в sdk ниже.
+
+Вариант 1 (без ломания обратной совместимости):
+
+1. Добавляется новый класс TAlterTableBuildColumnOperation.
+2. Добавляется новый класс TAlterTableSetColumnConstraintOperation.
+3. Добавляется новый класс TAlterTableBuildIndexOperation.
+
+Вариант 2 (с ломанием обратной совместимости):
+
+1. Добавляется новый класс TBuildColumnOperation.
+2. Добавляется новый класс TSetColumnConstraintOperation.
+3. У класса TBuildIndexOperation меняется поведение: теперь он возвращает только операции построения индекса, но не колонки.
