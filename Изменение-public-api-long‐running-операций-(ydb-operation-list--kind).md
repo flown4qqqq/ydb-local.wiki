@@ -49,7 +49,9 @@ ydb operation list buildindex
 
 Поэтому добавлять новый интерфейс предлагается только для метода list.
 
-Вариант 1 (без ломания обратной совместимости):
+### Вариант 1 (без ломания обратной совместимости):
+
+#### CLI
 
 ```bash
 ydb operation list addcolumn
@@ -61,47 +63,7 @@ ydb operation list setcolumnconstraint
 * Старая команда ```ydb operation list buildindex``` будет продолжать возвращать и операции построения колонки, и операции создания индекса;
 * Но из документации описание старой команды будет убрано.
 
-Вариант продиктован идеей скопировать семантику SQL-запросов (`ADD INDEX` и `ADD COLUMN`).
-
-Вариант 2 (без ломания обратной совместимости):
-
-```bash
-ydb operation list alters buildcolumn
-ydb operation list alters buildindex            # Отличие в том, что эта команда будет выводить только операции построения индекса, но не колонки
-ydb operation list alters setcolumnconstraint
-```
-
-При этом:
-* Старая команда ```ydb operation list buildindex``` будет продолжать возвращать и операции построения колонки, и операции создания индекса;
-* Но из документации описание старой команды будет убрано.
-
-Идея в том, чтобы подчеркнуть, что операции - это подкласс AlterTable'а.
-
-Вариант 3 (без ломания обратной совместимости):
-
-```bash
-ydb operation list buildcolumn
-ydb operation list buildindexonly            # Отличие в том, что эта команда будет выводить только операции построения индекса, но не колонки
-ydb operation list setcolumnconstraint
-```
-
-При этом:
-* Старая команда ```ydb operation list buildindex``` будет продолжать возвращать и операции построения колонки, и операции создания индекса;
-* Но из документации описание старой команды будет убрано.
-
-Идея в том, чтобы пользователь точно смог задаться вопросом: чем отличается `BuildIndex` от `BuildIndexOnly`, и прочитал документацию.
-
-Вариант 4 (с ломанием обратной совместимости):
-
-```bash
-ydb operation list buildcolumn
-ydb operation list buildindex            # Отличие в том, что эта команда будет выводить только операции построения индекса, но не колонки
-ydb operation list setcolumnconstraint
-```
-
-Об изменениях в SDK — ниже.
-
-Вариант 1 (без ломания обратной совместимости):
+#### SDK
 
 1. Добавляется новый класс `TAddColumnOperation`.
 2. Добавляется новый класс `TSetColumnConstraintOperation`.
@@ -113,7 +75,21 @@ ydb operation list setcolumnconstraint
 
 Вариант продиктован идеей скопировать семантику SQL-запросов (`ADD INDEX` и `ADD COLUMN`).
 
-Вариант 2 (без ломания обратной совместимости):
+### Вариант 2 (без ломания обратной совместимости):
+
+#### CLI
+
+```bash
+ydb operation list alters buildcolumn
+ydb operation list alters buildindex            # Отличие в том, что эта команда будет выводить только операции построения индекса, но не колонки
+ydb operation list alters setcolumnconstraint
+```
+
+При этом:
+* Старая команда ```ydb operation list buildindex``` будет продолжать возвращать и операции построения колонки, и операции создания индекса;
+* Но из документации описание старой команды будет убрано.
+
+#### SDK
 
 1. Добавляется новый класс `TAlterBuildColumnOperation`.
 2. Добавляется новый класс `TAlterSetColumnConstraintOperation`.
@@ -123,9 +99,24 @@ ydb operation list setcolumnconstraint
 * Старый класс `TBuildIndexOperation` методом `List()` будет продолжать возвращать и операции построения колонки, и операции создания индекса;
 * Но из документации описание старого класса будет убрано.
 
+
 Идея в том, чтобы подчеркнуть, что операции - это подкласс AlterTable'а.
 
-Вариант 3 (без ломания обратной совместимости):
+### Вариант 3 (без ломания обратной совместимости):
+
+#### CLI
+
+```bash
+ydb operation list buildcolumn
+ydb operation list buildindexonly            # Отличие в том, что эта команда будет выводить только операции построения индекса, но не колонки
+ydb operation list setcolumnconstraint
+```
+
+При этом:
+* Старая команда ```ydb operation list buildindex``` будет продолжать возвращать и операции построения колонки, и операции создания индекса;
+* Но из документации описание старой команды будет убрано.
+
+#### SDK
 
 1. Добавляется новый класс `TBuildColumnOperation`.
 2. Добавляется новый класс `TSetColumnConstraintOperation`.
@@ -135,9 +126,20 @@ ydb operation list setcolumnconstraint
 * Старый класс `TBuildIndexOperation` методом `List()` будет продолжать возвращать и операции построения колонки, и операции создания индекса;
 * Но из документации описание старого класса будет убрано.
 
+
 Идея в том, чтобы пользователь точно смог задаться вопросом: чем отличается `BuildIndex` от `BuildIndexOnly`, и прочитал документацию.
 
-Вариант 4 (с ломанием обратной совместимости):
+### Вариант 4 (с ломанием обратной совместимости):
+
+#### CLI
+
+```bash
+ydb operation list buildcolumn
+ydb operation list buildindex            # Отличие в том, что эта команда будет выводить только операции построения индекса, но не колонки
+ydb operation list setcolumnconstraint
+```
+
+#### SDK
 
 1. Добавляется новый класс `TBuildColumnOperation`.
 2. Добавляется новый класс `TSetColumnConstraintOperation`.
