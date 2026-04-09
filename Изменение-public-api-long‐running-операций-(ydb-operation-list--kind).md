@@ -63,7 +63,7 @@ ydb operation list setcolumnconstraint
 * Старая команда ```ydb operation list buildindex``` будет продолжать возвращать и операции построения колонки, и операции создания индекса;
 * Но из документации описание старой команды будет убрано.
 
-#### SDK
+#### C++ SDK
 
 1. Добавляется новый класс `TAddColumnOperation`.
 2. Добавляется новый класс `TSetColumnConstraintOperation`.
@@ -89,7 +89,7 @@ ydb operation list alters setcolumnconstraint
 * Старая команда ```ydb operation list buildindex``` будет продолжать возвращать и операции построения колонки, и операции создания индекса;
 * Но из документации описание старой команды будет убрано.
 
-#### SDK
+#### C++ SDK
 
 1. Добавляется новый класс `TAlterBuildColumnOperation`.
 2. Добавляется новый класс `TAlterSetColumnConstraintOperation`.
@@ -116,7 +116,7 @@ ydb operation list setcolumnconstraint
 * Старая команда ```ydb operation list buildindex``` будет продолжать возвращать и операции построения колонки, и операции создания индекса;
 * Но из документации описание старой команды будет убрано.
 
-#### SDK
+#### C++ SDK
 
 1. Добавляется новый класс `TBuildColumnOperation`.
 2. Добавляется новый класс `TSetColumnConstraintOperation`.
@@ -139,7 +139,7 @@ ydb operation list buildindex            # Отличие в том, что эт
 ydb operation list setcolumnconstraint
 ```
 
-#### SDK
+#### C++ SDK
 
 1. Добавляется новый класс `TBuildColumnOperation`.
 2. Добавляется новый класс `TSetColumnConstraintOperation`.
